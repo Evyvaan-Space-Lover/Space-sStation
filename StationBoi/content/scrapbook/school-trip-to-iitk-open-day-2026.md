@@ -14,7 +14,7 @@ The event itself was very well organised and I had an amazing time there.
 
 ![](/assets/uploads/1000009620.jpg "IITK")
 
-We went there by using Kanpur's metro system. Now I don't wanna sound weird but holy moly is it awesome (*my first time if you couldn't tell*). Gave me New York give I won't lie. 
+We went there by using Kanpur's metro system. Now I don't wanna sound weird but holy moly is it awesome (*my first time if you couldn't tell*). Gave me New York vibes I won't lie. 
 
 ![](/assets/uploads/1000009589.jpg "Me and ma bois")
 
