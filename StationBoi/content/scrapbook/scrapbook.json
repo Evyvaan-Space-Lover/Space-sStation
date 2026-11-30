@@ -1,4 +1,4 @@
 {
-  "layout": "content-page.njk",
+  "layout": "scrapbook-page.njk",
   "permalink": "scrapbook/{{ page.fileSlug }}/index.html"
 }
