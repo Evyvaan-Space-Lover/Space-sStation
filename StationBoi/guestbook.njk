@@ -1,0 +1,86 @@
+---
+permalink: guestbook/index.html
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>guestbook!!</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="/guestbook.js" defer></script>
+</head>
+
+<body>
+    <div class="decoration-strip">pizza</div>
+
+    <header class="topbar">
+        <a href="/">nest</a>
+        <a href="/projects.html">projects</a>
+        <a href="/observatory.html">observatory</a>
+        <a href="/scrapbook">scrapbook</a>
+        <a href="/articles">articles</a>
+        <a href="/field-notes/">field notes</a>
+        <a href="/contact.html">contact</a>
+    </header>
+
+    <main class="guestbook-page">
+
+        <section class="panel guestbook-heading">
+            <h1>THE GUESTBOOK!!</h1>
+            <p>you were here. now leave a little message :D</p>
+            <p>Messages appear after I approve them.</p>
+        </section>
+
+        <section class="panel guestbook-form-panel">
+            <h2>Sign the guestbook ✎</h2>
+
+            <form id="guestbook-form">
+                <label for="guest-nickname">Nickname</label>
+                <input
+                    id="guest-nickname"
+                    name="nickname"
+                    maxlength="24"
+                    required
+                    placeholder="your internet identity"
+                >
+
+                <label for="guest-message">Message</label>
+                <textarea
+                    id="guest-message"
+                    name="message"
+                    maxlength="280"
+                    required
+                    placeholder="say something!!"
+                ></textarea>
+
+                <div class="guestbook-honeypot" aria-hidden="true">
+                    <label for="guest-website">Leave this empty</label>
+                    <input id="guest-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
+
+                <button type="submit">SIGN IT!!</button>
+
+                <p id="guestbook-status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="panel guestbook-entries-panel">
+            <h2>People who visited ✦</h2>
+            <div id="guestbook-entries">
+                Loading messages...
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>thanks for stopping by :D</p>
+    </footer>
+</body>
+</html>
