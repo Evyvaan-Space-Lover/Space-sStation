@@ -28,36 +28,52 @@ export async function onRequest({ request, env }) {
         return json({ error: "Guestbook is not configured." }, 500);
     }
 
-    // GET: show approved entries
+        // GET: show approved entries
     if (request.method === "GET") {
-        const response = await github(
-            "issues?labels=guestbook-approved&state=open&per_page=50&sort=created&direction=desc",
-            env
-        );
+        try {
+            const response = await github(
+                "issues?labels=guestbook-approved&state=open&per_page=50&sort=created&direction=desc",
+                env
+            );
 
-        if (!response.ok) {
-    const details = await response.json();
+            const raw = await response.text();
 
-    return json({
-        error: "GitHub API failed",
-        github_status: response.status,
-        github_message: details.message
-    }, 502);
+            let data;
+            try {
+                data = JSON.parse(raw);
+            } catch {
+                data = { message: raw.slice(0, 300) };
+            }
+
+            if (!response.ok) {
+                return json({
+                    error: "GitHub API failed",
+                    github_status: response.status,
+                    github_message: data.message || "Unknown GitHub error"
+                }, 502);
+            }
+
+            if (!Array.isArray(data)) {
+                return json({ error: "Unexpected GitHub response." }, 502);
+            }
+
+            const entries = data
+                .filter(issue => !issue.pull_request)
+                .map(issue => ({
+                    nickname: issue.title.replace(/^Guestbook:\s*/, ""),
+                    message: issue.body || "",
+                    date: issue.created_at
+                }));
+
+            return json(entries);
+
+        } catch (error) {
+            return json({
+                error: "Guestbook function failed",
+                details: String(error)
+            }, 500);
         }
-
-        const issues = await response.json();
-
-        const entries = issues
-            .filter(issue => !issue.pull_request)
-            .map(issue => ({
-                nickname: issue.title.replace(/^Guestbook:\s*/, ""),
-                message: issue.body || "",
-                date: issue.created_at
-            }));
-
-        return json(entries);
     }
-
     // POST: submit a new entry
     if (request.method !== "POST") {
         return json({ error: "Method not allowed." }, 405);
