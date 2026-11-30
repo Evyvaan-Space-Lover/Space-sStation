@@ -4,41 +4,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }} | Space Station</title>
+    <title>{{ title }} — projects</title>
     <link rel="stylesheet" href="/style.css">
 </head>
-<body>
 
-    <main class="website-grid">
-        <section class="panel">
-            <a href="/projects.html">← Back to Projects</a>
+<body class="project-page-body">
+
+    <div class="decoration-strip">✦ PROJECT ARCHIVE ✦</div>
+
+    <header class="topbar">
+        <a href="/">nest</a>
+        <a href="/projects.html">projects</a>
+        <a href="/observatory.html">observatory</a>
+        <a href="/scrapbook">scrapbook</a>
+        <a href="/articles">articles</a>
+        <a href="/field-notes/">field notes</a>
+        <a href="/contact.html">contact</a>
+    </header>
+
+    <main class="project-layout">
+
+        <section class="project-masthead">
+            <div class="project-masthead-top">
+                <span class="project-stamp">PROJECT FILE // {{ title | upper }}</span>
+                <span class="project-status">{{ status }}</span>
+            </div>
 
             <h1>{{ title }}</h1>
 
-            {% if status %}
-                <p>{{ status }}</p>
-            {% endif %}
-
-            {% if summary %}
-                <p>{{ summary }}</p>
-            {% endif %}
-
-            {% if technologies %}
-                <p><strong>Technologies:</strong> {{ technologies | join(", ") }}</p>
-            {% endif %}
+            <p class="project-summary">{{ summary }}</p>
 
             {% if github %}
-                <p><a href="{{ github }}" target="_blank">View source on GitHub ↗</a></p>
+            <a class="project-source-link" href="{{ github }}" target="_blank" rel="noopener noreferrer">
+                SOURCE REPOSITORY ↗
+            </a>
             {% endif %}
 
-            <hr>
+            <div class="project-tools">
+                {% for tool in technologies %}
+                <span>{{ tool }}</span>
+                {% endfor %}
+            </div>
+        </section>
 
-            <article>
+        <div class="project-content-wrap">
+
+            <aside class="project-side-note">
+                <div class="project-side-card">
+                    <span class="project-side-label">FILE TYPE</span>
+                    <strong>PROJECT / BUILD</strong>
+                </div>
+
+                <div class="project-side-card project-side-card-alt">
+                    <span class="project-side-label">STATUS</span>
+                    <strong>{{ status }}</strong>
+                </div>
+
+                <a class="project-back-link" href="/projects.html">
+                    ← ALL PROJECTS
+                </a>
+            </aside>
+
+            <article class="project-article">
                 {{ content | safe }}
             </article>
-        </section>
+
+        </div>
+
+        <div class="project-bottom-bar">
+            <span>END OF FILE ✦</span>
+            <a href="/projects.html">BACK TO PROJECT ARCHIVE ↑</a>
+        </div>
+
     </main>
 
+    <footer>
+        <p>fin ✦</p>
+    </footer>
+
     <script src="/script.js"></script>
+
 </body>
 </html>
