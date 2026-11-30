@@ -1172,3 +1172,89 @@ body {
     text-align: right;
     transform: rotate(-1deg);
 }
+
+
+.guestbook-page {
+    width: min(850px, 94%);
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.guestbook-heading {
+    background: #245c83;
+    border: 4px ridge #a5f4e8;
+}
+
+.guestbook-form-panel {
+    background: #f8d9ef;
+    color: #42164f;
+    border: 4px ridge #ff91d7;
+}
+
+.guestbook-form-panel label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: bold;
+}
+
+.guestbook-form-panel input,
+.guestbook-form-panel textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 2px inset #a76d9b;
+    background: #fff8fc;
+    color: #29112d;
+    font: inherit;
+}
+
+.guestbook-form-panel textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.guestbook-form-panel button {
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #ff65bd;
+    color: #35103c;
+    border: 3px outset white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.guestbook-honeypot {
+    position: absolute;
+    left: -9999px;
+}
+
+.guestbook-entries-panel {
+    background: #d7f8ed;
+    color: #183c42;
+    border: 4px ridge #8ce8d3;
+}
+
+.guestbook-entry {
+    padding: 12px;
+    margin: 14px 0;
+    background: #fff9e8;
+    border: 2px dashed #479c91;
+    box-shadow: 3px 3px 0 #497c77;
+    overflow-wrap: anywhere;
+}
+
+.guestbook-entry h3 {
+    margin: 0 0 8px;
+    color: #a12a81;
+}
+
+.guestbook-entry time {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+#guestbook-status {
+    font-weight: bold;
+}
