@@ -36,7 +36,13 @@ export async function onRequest({ request, env }) {
         );
 
         if (!response.ok) {
-            return json({ error: "Could not load entries." }, 502);
+    const details = await response.json();
+
+    return json({
+        error: "GitHub API failed",
+        github_status: response.status,
+        github_message: details.message
+    }, 502);
         }
 
         const issues = await response.json();
