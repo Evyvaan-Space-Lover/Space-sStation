@@ -1041,3 +1041,134 @@ body {
         max-height: 100px;
     }
 }
+
+
+
+.button-wall-panel {
+    background: #29205e;
+    border: 4px ridge #f3a5e9;
+    overflow: visible;
+}
+
+.button-wall {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 5px;
+    background: #120d32;
+    border: 2px dotted #ff9bdc;
+}
+
+.web-button {
+    width: 88px;
+    height: 31px;
+    flex: 0 0 88px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 2px;
+    text-align: center;
+
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
+
+    border: 2px outset #ffffff;
+    box-shadow: 2px 2px 0 #000;
+
+    text-decoration: none !important;
+    text-shadow: 1px 1px #0008;
+
+    transition: transform 0.1s;
+}
+
+.web-button:hover {
+    transform: scale(1.12) rotate(-3deg);
+    z-index: 5;
+    filter: brightness(1.3);
+}
+
+.button-pink {
+    background: linear-gradient(#ffb1e9, #e52b9d);
+    color: white;
+}
+
+.button-green {
+    background: linear-gradient(#b8ff87, #318d38);
+    color: white;
+}
+
+.button-blue {
+    background: linear-gradient(#70d9ff, #1554bb);
+    color: white;
+}
+
+.button-space {
+    background: linear-gradient(#22245e, #7645b8);
+    color: #fff27b;
+}
+
+.button-purple {
+    background: linear-gradient(#d5a1ff, #7021a5);
+    color: white;
+}
+
+.button-yellow {
+    background: linear-gradient(#fff69a, #e9a52c);
+    color: #54234d;
+}
+
+.button-red {
+    background: linear-gradient(#ff9a9a, #c51c39);
+    color: white;
+}
+
+.button-aqua {
+    background: linear-gradient(#b5fff2, #159b9e);
+    color: #073c53;
+}
+
+.button-orange {
+    background: linear-gradient(#ffd18b, #e56b22);
+    color: white;
+}
+
+.button-black {
+    background: linear-gradient(#555, #111);
+    color: white;
+}
+
+.button-pixel {
+    background: repeating-linear-gradient(
+        45deg,
+        #edff58 0 4px,
+        #73c83e 4px 8px
+    );
+    color: #25104d;
+    text-shadow: none;
+}
+
+.button-construction {
+    background: repeating-linear-gradient(
+        135deg,
+        #ffe34c 0 7px,
+        #242424 7px 14px
+    );
+    color: #ff2929;
+    text-shadow: 1px 1px white;
+    font-size: 13px;
+}
+
+.button-wall-footer {
+    margin-top: 12px;
+    color: #ffb7ed;
+    font-family: 'VT323', monospace;
+    font-size: 18px !important;
+    text-align: right;
+    transform: rotate(-1deg);
+}
