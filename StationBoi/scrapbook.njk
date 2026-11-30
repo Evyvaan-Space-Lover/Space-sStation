@@ -57,11 +57,14 @@ permalink: scrapbook.html
             </section>
 
             <section class="panel updates-panel" id="journal">
-                <h2>01 — Journal</h2>
 
                 {% for entry in collections.scrapbookEntries %}
 
-                    <article class="scrap-entry">
+                    <article class="scrap-entry scrapbook-card">
+    <div class="scrap-card-top">
+        <span class="scrap-label">muhehhehe</span>
+        <time>{{ entry.data.date | readableDate }}</time>
+    </div>
                         <time>{{ entry.data.date | readableDate }}</time>
 
                         <h3>
