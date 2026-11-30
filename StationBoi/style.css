@@ -731,3 +731,113 @@ body {
 .scrapbook-card:hover {
     transform: rotate(0deg) translateY(-3px);
 }
+
+
+.scrapbook-page-body {
+    color: #39204c;
+}
+
+.scrapbook-page {
+    position: relative;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: clamp(20px, 5vw, 55px);
+    background:
+        repeating-linear-gradient(
+            transparent 0 31px,
+            #9bb9c955 32px
+        ),
+        #fff4d9;
+    color: #39204c;
+    border: 3px solid #744c87;
+    box-shadow: 9px 10px 0 #16052e;
+    transform: rotate(-0.3deg);
+}
+
+.scrap-page-label {
+    display: inline-block;
+    background: #f35ab7;
+    padding: 7px 13px;
+    color: #35116e;
+    font-family: 'VT323', monospace;
+    font-size: 21px;
+    transform: rotate(-2deg);
+    margin-bottom: 20px;
+}
+
+.scrapbook-page h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 6vw, 48px);
+    color: #572878;
+    margin-bottom: 12px;
+}
+
+.scrapbook-page time {
+    display: block;
+    color: #795c83;
+    font-family: 'VT323', monospace;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.scrap-description {
+    font-style: italic;
+    margin: 15px 0;
+}
+
+.scrap-page-image {
+    display: block;
+    max-width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    margin: 25px auto;
+    padding: 9px;
+    background: white;
+    border: 1px solid #c7b8aa;
+    box-shadow: 4px 5px 0 #39204c44;
+    transform: rotate(1deg);
+}
+
+.scrap-page-content {
+    font-size: 17px;
+    line-height: 2;
+    margin-top: 25px;
+    overflow-wrap: anywhere;
+}
+
+.scrap-page-content p {
+    margin-bottom: 18px;
+}
+
+.scrap-page-content img {
+    max-width: 100%;
+}
+
+.scrap-page-content h2,
+.scrap-page-content h3 {
+    color: #71378c;
+    margin: 20px 0 10px;
+}
+
+.scrap-page-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 40px;
+    padding-top: 15px;
+    border-top: 2px dashed #a77b9c;
+    font-family: 'VT323', monospace;
+    font-size: 19px;
+}
+
+.scrap-page-bottom a {
+    color: #8d287a;
+}
+
+@media (max-width: 600px) {
+    .scrapbook-page {
+        margin: 18px 5px;
+        padding: 22px 17px;
+    }
+}
