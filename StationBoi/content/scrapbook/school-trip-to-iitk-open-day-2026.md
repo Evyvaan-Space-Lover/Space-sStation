@@ -56,4 +56,4 @@ Overall it was one of the best times of my life and IITK is just so peak with so
 
 
 
-Also thanks to my homie Arham or *Michael Jackson for taking* so many pictures I had so much fun with him, the credit for the photos goes to him
+Also thanks to my homie Arham or *Michael Jackson* for taking so many pictures I had so much fun with him, the credit for the photos goes to him
