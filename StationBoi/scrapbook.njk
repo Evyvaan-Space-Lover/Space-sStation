@@ -59,35 +59,35 @@ permalink: scrapbook.html
             <section class="panel updates-panel" id="journal">
 
                 {% for entry in collections.scrapbookEntries %}
+<article class="scrap-entry scrapbook-card">
 
-                    <article class="scrap-entry scrapbook-card">
     <div class="scrap-card-top">
-        <span class="scrap-label">muhehhehe</span>
+        <span class="scrap-label">✂ muhehhehe</span>
         <time>{{ entry.data.date | readableDate }}</time>
     </div>
-                        <time>{{ entry.data.date | readableDate }}</time>
 
-                        <h3>
-                            <a href="{{ entry.url }}">
-                                {{ entry.data.title }}
-                            </a>
-                        </h3>
+    <h3>
+        <a href="{{ entry.url }}">{{ entry.data.title }}</a>
+    </h3>
 
-                        {% if entry.data.category %}
-                            <p>{{ entry.data.category }}</p>
-                        {% endif %}
+    {% if entry.data.category %}
+        <span class="scrap-category">{{ entry.data.category }}</span>
+    {% endif %}
 
-                        {% if entry.data.images and entry.data.images.length %}
-                            <img
-                                src="{{ entry.data.images[0] }}"
-                                alt="{{ entry.data.title }}"
-                                style="max-width:100%;"
-                            >
-                        {% endif %}
+    {% if entry.data.images and entry.data.images.length %}
+        <a href="{{ entry.url }}" class="scrap-image-link">
+            <img
+                src="{{ entry.data.images[0] }}"
+                alt="{{ entry.data.title }}"
+            >
+        </a>
+    {% endif %}
 
-                        <a href="{{ entry.url }}">Read entry →</a>
-                    </article>
+    <a class="scrap-read-more" href="{{ entry.url }}">
+        read this little thing ↗
+    </a>
 
+</article>
                 {% else %}
 
                     <p>No entries yet. Something will appear here soon!</p>
