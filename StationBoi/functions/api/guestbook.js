@@ -130,7 +130,4 @@ export async function onRequest({ request, env }) {
     } catch {
         return json({ error: "Something went wrong." }, 500);
     }
-  if (!response.ok) {
-    return json({ error: "Could not submit your entry." }, 502);
-  }
 }
