@@ -124,67 +124,47 @@ if (visitorCount) {
     }, 100);
 }
 
-// rqndom decor
+// 
 
-async function loadRandomDecorations() {
+async function loadStickerWall() {
+    const wall = document.getElementById("sticker-wall");
+    if (!wall) return;
+
     try {
         const response = await fetch("/decoration-assets.json");
-
-        if (!response.ok) {
-            throw new Error("Could not load decoration assets");
-        }
+        if (!response.ok) throw new Error("Sticker assets unavailable");
 
         const assets = await response.json();
 
-        if (!assets.length) return;
-
-        const container = document.createElement("div");
-        container.id = "random-decorations";
-        container.setAttribute("aria-hidden", "true");
-        document.body.appendChild(container);
-
-        const isMobile = window.innerWidth <= 600;
-        const decorationCount = isMobile ? 6 : 12;
-
+        // Shuffle ALL assets
         const shuffled = [...assets].sort(() => Math.random() - 0.5);
-        const selected = shuffled.slice(
-            0,
-            Math.min(decorationCount, shuffled.length)
-        );
 
-        selected.forEach((src, index) => {
+        shuffled.forEach((src, index) => {
             const img = document.createElement("img");
 
             img.src = src;
             img.alt = "";
-            img.className = "random-decoration";
+            img.className = "wall-sticker";
             img.loading = "lazy";
             img.decoding = "async";
 
-           const columns = isMobile ? 2 : 5;
+            const size = 45 + Math.random() * 95;
 
-           const side = index % 4;
-const spread = Math.random();
+            img.style.width = `${size}px`;
+            img.style.transform = `
+                rotate(${Math.random() * 50 - 25}deg)
+                scale(${0.8 + Math.random() * 0.5})
+            `;
 
-const positions = [
-    { left: `${2 + spread * 16}%`, top: `${2 + Math.random() * 30}%` },
-    { right: `${2 + spread * 16}%`, top: `${2 + Math.random() * 30}%` },
-    { left: `${2 + spread * 16}%`, bottom: `${2 + Math.random() * 30}%` },
-    { right: `${2 + spread * 16}%`, bottom: `${2 + Math.random() * 30}%` }
-];
+            img.style.margin = `${-8 - Math.random() * 18}px`;
 
-Object.assign(img.style, positions[side]);
-
-img.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
-          
-            container.appendChild(img);
+            wall.appendChild(img);
         });
 
     } catch (error) {
-        console.error("Random decorations:", error);
+        console.error("Sticker wall:", error);
+        wall.textContent = "the stickers escaped.";
     }
 }
 
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    loadRandomDecorations();
-}
+loadStickerWall();
