@@ -983,3 +983,61 @@ body {
         font-size: 16px;
     }
 }
+
+
+
+
+
+
+.sticker-panel {
+    background: #176c83;
+    border: 3px ridge #6ce6d7;
+    overflow: visible;
+}
+
+.sticker-panel::after {
+    display: none;
+}
+
+#sticker-wall {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 500px;
+    padding: 15px 2px;
+    overflow: visible;
+    line-height: 0;
+}
+
+.wall-sticker {
+    display: block;
+    height: auto;
+    max-height: 150px;
+    object-fit: contain;
+    flex: 0 0 auto;
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    filter: none;
+    transition: transform 0.15s ease, z-index 0s;
+    cursor: default;
+}
+
+.wall-sticker:hover {
+    transform: scale(1.3) rotate(0deg) !important;
+    z-index: 20;
+}
+
+@media (max-width: 600px) {
+    #sticker-wall {
+        min-height: 400px;
+    }
+
+    .wall-sticker {
+        max-height: 100px;
+    }
+}
