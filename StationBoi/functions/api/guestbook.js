@@ -14,6 +14,7 @@ async function github(path, env, options = {}) {
     return fetch(`https://api.github.com/repos/${REPO}/${path}`, {
         ...options,
         headers: {
+            "User-Agent": "SpaceStationGuestbook",
             "Authorization": `Bearer ${env.GUESTBOOK_GITHUB_TOKEN}`,
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
