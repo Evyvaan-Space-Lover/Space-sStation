@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | the scrapbook</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="scrapbook-page-body">
+
+    <div class="decoration-strip">✂ SCRAPBOOK ARCHIVE ✂</div>
+
+    <header class="topbar">
+        <a href="/">nest</a>
+        <a href="/projects.html">projects</a>
+        <a href="/scrapbook.html">scrapbook</a>
+        <a href="/contact.html">contact</a>
+    </header>
+
+    <main class="scrapbook-page">
+        <div class="scrap-page-label">✦ A LITTLE MEMORY ✦</div>
+
+        <h1>{{ title }}</h1>
+
+        {% if date %}
+            <time>{{ date | readableDate }}</time>
+        {% endif %}
+
+        {% if category %}
+            <span class="scrap-category">{{ category }}</span>
+        {% endif %}
+
+        {% if description %}
+            <p class="scrap-description">{{ description }}</p>
+        {% endif %}
+
+        {% if image %}
+            <img class="scrap-page-image" src="{{ image }}" alt="{{ title }}">
+        {% endif %}
+
+        <div class="scrap-page-content">
+            {{ content | safe }}
+        </div>
+
+        <div class="scrap-page-bottom">
+            <span>made with ✂ and questionable amounts of glue</span>
+            <a href="/scrapbook.html">← back to scrapbook</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>another page in the pile ✦</p>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>
