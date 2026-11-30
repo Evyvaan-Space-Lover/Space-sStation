@@ -841,3 +841,145 @@ body {
         padding: 22px 17px;
     }
 }
+
+
+
+.sticker-panel {
+    background: #176c83;
+    border: 4px ridge #9bf5e5;
+    overflow: visible;
+    position: relative;
+}
+
+.sticker-subtitle {
+    font-family: 'VT323', monospace;
+    font-size: 19px;
+    color: #c5fff4;
+    margin: 5px 0 15px;
+}
+
+.sticker-area {
+    position: relative;
+    min-height: 440px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px 12px;
+    overflow: visible;
+
+    background:
+        radial-gradient(#ffffff55 1px, transparent 1px),
+        #123d70;
+    background-size: 17px 17px;
+
+    border: 3px dashed #a5f4e8;
+}
+
+.sticker {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 105px;
+    min-height: 105px;
+    padding: 7px;
+
+    background: #fff9e9;
+    border: 2px solid white;
+    box-shadow: 4px 5px 0 #090b2c99;
+
+    transition: transform 0.15s ease;
+}
+
+.sticker img {
+    display: block;
+    max-width: 100%;
+    max-height: 110px;
+    object-fit: contain;
+}
+
+.sticker span {
+    margin-top: 5px;
+    color: #39204c;
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    text-align: center;
+}
+
+.sticker:hover {
+    transform: rotate(0deg) scale(1.18) !important;
+    z-index: 10;
+}
+
+#sticker-shrek {
+    transform: rotate(-8deg);
+    width: 120px;
+}
+
+#sticker-cuking {
+    transform: rotate(6deg);
+    background: #ffb8e4;
+}
+
+#sticker-moai {
+    transform: rotate(-5deg);
+    width: 95px;
+    background: #e4e0d1;
+}
+
+#sticker-pog {
+    transform: rotate(9deg);
+    background: #fff09c;
+}
+
+#sticker-stars {
+    transform: rotate(-10deg);
+    width: 85px;
+    background: #d4eaff;
+}
+
+#sticker-gif {
+    transform: rotate(5deg);
+    background: #c5ffe7;
+}
+
+.sticker-text {
+    position: absolute;
+    bottom: 12px;
+    right: 8px;
+    padding: 7px 12px;
+
+    background: #ff65bd;
+    color: #39104e;
+    border: 2px solid #fff;
+    box-shadow: 3px 3px 0 #090b2c;
+
+    font-family: 'VT323', monospace;
+    font-size: 19px;
+    transform: rotate(-4deg);
+}
+
+@media (max-width: 600px) {
+    .sticker-area {
+        min-height: 390px;
+        gap: 14px 8px;
+        padding: 15px 8px 55px;
+    }
+
+    .sticker {
+        width: 85px;
+        min-height: 85px;
+    }
+
+    .sticker img {
+        max-height: 85px;
+    }
+
+    .sticker-text {
+        font-size: 16px;
+    }
+}
