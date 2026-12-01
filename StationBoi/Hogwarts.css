@@ -401,3 +401,180 @@ a:hover {
         max-height: 115px;
     }
 }
+
+
+.book {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-left: clamp(95px, 13vw, 145px);
+    padding-right: clamp(95px, 13vw, 145px);
+    box-sizing: border-box;
+}
+
+/* Keep the actual writing above the decorations */
+.book > *:not(.hp-asset-wall) {
+    position: relative;
+    z-index: 2;
+}
+
+.hp-asset-wall {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Individual snapshots */
+.hp-sticker {
+    position: absolute;
+    display: block;
+    width: 76px;
+    height: 92px;
+    object-fit: cover;
+    padding: 5px;
+    background: #eee1bd;
+    border: 1px solid #8c754c;
+    box-shadow: 2px 4px 7px #241b1260;
+    opacity: .94;
+}
+
+/* LEFT SIDE */
+.s1  { left: 12px; top: 120px; width: 92px; height: 66px; transform: rotate(-7deg); }
+.s2  { left: 24px; top: 340px; width: 76px; height: 96px; transform: rotate(5deg); }
+.s3  { left: 10px; top: 600px; width: 82px; height: 112px; transform: rotate(-5deg); }
+.s4  { left: 25px; top: 870px; width: 90px; height: 66px; transform: rotate(4deg); }
+.s5  { left: 10px; top: 1130px; width: 76px; height: 105px; transform: rotate(-4deg); }
+.s6  { left: 26px; top: 1410px; width: 88px; height: 68px; transform: rotate(6deg); }
+.s7  { left: 8px; top: 1700px; width: 78px; height: 100px; transform: rotate(-6deg); }
+.s8  { left: 24px; top: 1990px; width: 94px; height: 65px; transform: rotate(4deg); }
+
+/* RIGHT SIDE */
+.s9  { right: 12px; top: 210px; width: 88px; height: 65px; transform: rotate(6deg); }
+.s10 { right: 20px; top: 480px; width: 76px; height: 98px; transform: rotate(-5deg); }
+.s11 { right: 8px; top: 760px; width: 90px; height: 68px; transform: rotate(5deg); }
+.s12 { right: 24px; top: 1030px; width: 76px; height: 108px; transform: rotate(-4deg); }
+.s13 { right: 10px; top: 1310px; width: 82px; height: 102px; transform: rotate(5deg); }
+.s14 { right: 25px; top: 1580px; width: 92px; height: 68px; transform: rotate(-5deg); }
+.s15 { right: 8px; top: 1870px; width: 78px; height: 100px; transform: rotate(5deg); }
+.s16 { right: 24px; top: 2160px; width: 94px; height: 65px; transform: rotate(-4deg); }
+
+/* Paper labels */
+.hp-label {
+    position: absolute;
+    display: block;
+    padding: 4px 7px;
+    background: #e7d6a9;
+    color: #49351f;
+    border: 1px solid #9b8050;
+    font-family: Georgia, serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+    box-shadow: 1px 2px 4px #21180d50;
+    white-space: nowrap;
+}
+
+.l1 { left: 12px; top: 260px; transform: rotate(-8deg); }
+.l2 { right: 5px; top: 390px; transform: rotate(7deg); }
+.l3 { left: 16px; top: 790px; transform: rotate(5deg); }
+.l4 { right: 8px; top: 930px; transform: rotate(-6deg); }
+.l5 { left: 8px; top: 1510px; transform: rotate(-5deg); }
+.l6 { right: 8px; top: 1750px; transform: rotate(6deg); }
+
+/* Ink stamps */
+.hp-stamp {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    border: 2px double #8a342d;
+    border-radius: 50%;
+    color: #8a342d;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 15px;
+    opacity: .75;
+}
+
+.stamp1 { left: 34px; top: 510px; transform: rotate(-14deg); }
+.stamp2 { right: 29px; top: 1170px; transform: rotate(12deg); }
+.stamp3 { left: 33px; top: 1840px; transform: rotate(-9deg); }
+
+/* Handwritten notes */
+.hp-scribble {
+    position: absolute;
+    color: #634b36;
+    font-family: "Brush Script MT", cursive;
+    font-size: 13px;
+    opacity: .85;
+    white-space: nowrap;
+}
+
+.scribble1 { right: 5px; top: 650px; transform: rotate(-9deg); }
+.scribble2 { left: 8px; top: 1260px; transform: rotate(7deg); }
+.scribble3 { right: 0; top: 2050px; transform: rotate(5deg); }
+
+/* Hover stays subtle */
+.hp-sticker:hover {
+    filter: brightness(1.06);
+}
+
+/* Mobile: keep the decorations, but stop them crowding the text */
+@media (max-width: 700px) {
+    .book {
+        padding-left: 65px;
+        padding-right: 65px;
+    }
+
+    .hp-sticker {
+        width: 43px;
+        height: 58px;
+        padding: 3px;
+    }
+
+    .s1, .s4, .s6, .s8,
+    .s9, .s11, .s14, .s16 {
+        width: 49px;
+        height: 38px;
+    }
+
+    .hp-label {
+        font-size: 6px;
+        padding: 3px 4px;
+    }
+
+    .hp-stamp {
+        width: 25px;
+        height: 25px;
+        font-size: 10px;
+    }
+
+    .hp-scribble {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 420px) {
+    .book {
+        padding-left: 48px;
+        padding-right: 48px;
+    }
+
+    .hp-sticker {
+        width: 34px;
+        height: 45px;
+    }
+
+    .s1, .s4, .s6, .s8,
+    .s9, .s11, .s14, .s16 {
+        width: 39px;
+        height: 30px;
+    }
+
+    .hp-label,
+    .hp-scribble {
+        display: none;
+    }
+}
