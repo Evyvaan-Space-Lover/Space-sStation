@@ -1,390 +1,319 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap');
 
 :root {
-    --parchment: #e8d5ad;
-    --parchment-light: #f4e8ca;
-    --parchment-dark: #cbb58b;
-
-    --ink: #29251d;
-    --muted-ink: #6e6049;
-
-    --forest: #172f26;
-    --forest-light: #294638;
-    --burgundy: #642d35;
-    --burgundy-dark: #421c25;
-
-    --gold: #b39452;
-    --gold-light: #dfc68b;
-    --gold-dark: #80632f;
-
-    --shadow: #100e0a;
+    --ink: #28251d;
+    --paper: #e8d8b7;
+    --paper-light: #f2e7cc;
+    --paper-dark: #c9b48c;
+    --wine: #652c32;
+    --green: #1d352b;
+    --gold: #a4864c;
+    --muted: #76664d;
 }
-
-/* page */
 
 * {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     margin: 0;
-    min-height: 100vh;
-    padding: 55px 18px;
-
+    padding: 65px 20px;
     color: var(--ink);
+    background: #171a17;
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 20px;
-    line-height: 1.65;
-
-    background:
-        radial-gradient(ellipse at 50% 15%, #514638 0%, transparent 55%),
-        linear-gradient(135deg, #171a16, #30271e 50%, #151713);
+    line-height: 1.55;
 }
 
-/* buq */
+
 
 .book {
-    position: relative;
-    max-width: 1000px;
+    max-width: 1100px;
     margin: auto;
-    padding: 75px 85px;
+    padding: 65px 75px;
+    position: relative;
 
     background:
-        radial-gradient(ellipse at 15% 20%, #ffffff35, transparent 35%),
-        radial-gradient(ellipse at 85% 80%, #94794a20, transparent 40%),
-        repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 4px,
-            #8d754010 5px
-        ),
-        var(--parchment);
-
-    border: 3px double var(--gold-dark);
+        radial-gradient(ellipse at 15% 30%, #fff4d533, transparent 40%),
+        var(--paper);
 
     box-shadow:
-        0 0 0 8px var(--forest),
-        0 0 0 10px var(--gold),
-        0 0 0 14px var(--burgundy-dark),
-        0 25px 80px #000b;
+        0 0 0 7px #38271e,
+        0 0 0 9px var(--gold),
+        0 20px 70px #000b;
 
-    overflow: hidden;
+    border: 1px solid #9a8051;
 }
 
-/* ornamental frame */
+/* A subtle aged edge */
 
 .book::before {
     content: "";
     position: absolute;
-    inset: 15px;
-    border: 1px solid var(--gold-dark);
-    outline: 1px solid #b3945260;
-    outline-offset: 5px;
+    inset: 12px;
+    border: 1px solid #a68b58;
     pointer-events: none;
 }
 
-/* corner ornamental ornaments */
-
-.book::after {
-    content: "✦";
-    position: absolute;
-    top: 19px;
-    right: 28px;
-    color: var(--gold-dark);
-    font-size: 30px;
-    pointer-events: none;
-}
-
-/* top label */
+/* header */
 
 .top-note {
-    position: relative;
     text-align: center;
-    color: var(--burgundy);
     font-family: 'Cinzel', serif;
     font-size: 12px;
-    font-weight: 700;
     letter-spacing: 5px;
-    text-transform: uppercase;
+    color: var(--wine);
 }
-
-.top-note::before,
-.top-note::after {
-    content: "✧";
-    color: var(--gold-dark);
-    padding: 0 15px;
-    font-size: 17px;
-}
-
-/* title */
 
 h1 {
-    position: relative;
-    margin: 30px 0 0;
-
-    color: var(--forest);
-    font-family: 'Cinzel', serif;
-    font-size: clamp(42px, 8vw, 78px);
-    font-weight: 600;
-    letter-spacing: 5px;
-    line-height: 1.2;
     text-align: center;
-
-    text-shadow:
-        1px 1px 0 #fff2,
-        2px 3px 0 #8b744333;
+    margin: 25px 0 5px;
+    color: var(--green);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 8vw, 82px);
+    font-weight: 500;
+    letter-spacing: 5px;
 }
-
-h1::after {
-    content: "✦  ❧  ✦";
-    display: block;
-    margin-top: 15px;
-    color: var(--gold-dark);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    letter-spacing: 12px;
-}
-
-/* title (but sub) */
 
 .subtitle {
-    margin: 15px 0 35px;
-    color: var(--muted-ink);
-    font-family: 'IM Fell English', serif;
-    font-size: 19px;
-    font-style: italic;
     text-align: center;
+    color: var(--muted);
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 19px;
+    margin-bottom: 35px;
 }
 
-/* segregators lmao */
+/* supposedly hogwarts */
 
-.rule {
-    height: 18px;
-    margin: 40px 0;
-    border: 0;
-    border-top: 2px solid var(--gold-dark);
+.castle-plate {
+    margin: 45px -25px 60px;
     position: relative;
+    transform: rotate(-0.5deg);
 }
 
-.rule::after {
-    content: "✧  ❖  ✧";
-    position: relative;
-    display: table;
-    margin: -17px auto 0;
-    padding: 0 18px;
-    background: var(--parchment);
-    color: var(--gold-dark);
-    font-size: 22px;
-    letter-spacing: 8px;
+.castle-plate img {
+    display: block;
+    width: 100%;
+    max-height: 510px;
+    object-fit: cover;
+    border: 9px solid #f0e3c4;
+    outline: 1px solid var(--gold);
+    box-shadow: 5px 9px 20px #30231555;
 }
 
-/* section headings*/
+.castle-plate figcaption {
+    text-align: right;
+    margin-top: 12px;
+    font-family: 'IM Fell English', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--muted);
+}
+
+/* headings */
 
 h2 {
-    position: relative;
-    margin: 55px 0 22px;
-    padding: 13px 18px;
-
-    color: var(--parchment-light);
-    background:
-        linear-gradient(90deg, var(--forest), var(--forest-light), var(--forest));
-
-    border: 1px solid var(--gold);
-    outline: 1px solid var(--gold-dark);
-    outline-offset: 3px;
-
+    color: var(--wine);
     font-family: 'Cinzel', serif;
-    font-size: 22px;
+    font-size: 27px;
     font-weight: 500;
-    letter-spacing: 2px;
-    text-align: center;
-
-    box-shadow: 0 5px 12px #30251530;
+    margin: 65px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gold);
 }
 
-h2::before,
 h2::after {
-    content: "✦";
-    color: var(--gold-light);
-    margin: 0 15px;
-    font-size: 15px;
+    content: "  ❧";
+    color: var(--gold);
 }
 
-/* smol headings */
+/* Smol headings */
 
 h3 {
-    margin: 22px 0 5px;
-    color: var(--burgundy);
+    color: var(--green);
     font-family: 'Cinzel', serif;
     font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 5px;
 }
-
-h3::before {
-    content: "❧ ";
-    color: var(--gold-dark);
-}
-
-/* bidy text*/
 
 p {
     margin: 12px 0;
 }
 
-p::selection,
-h1::selection,
-h2::selection,
-h3::selection {
-    color: white;
-    background: var(--burgundy);
+/* old ahh map*/
+
+.map-and-note {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(180px, .8fr);
+    gap: 35px;
+    align-items: center;
+    margin: 45px 0;
 }
+
+.map-plate {
+    margin: 0;
+    padding: 10px;
+    background: #d2bd91;
+    transform: rotate(-2deg);
+    box-shadow: 4px 7px 14px #30231544;
+}
+
+.map-plate img {
+    width: 100%;
+    display: block;
+    filter: sepia(.25);
+}
+
+figcaption {
+    font-family: 'IM Fell English', serif;
+    font-size: 15px;
+    color: var(--muted);
+    text-align: center;
+    padding-top: 8px;
+}
+
+.handwritten-note {
+    padding: 25px;
+    border-left: 2px solid var(--wine);
+    font-family: 'IM Fell English', serif;
+    background: #d9c69f;
+    transform: rotate(1deg);
+}
+
+.scribble {
+    color: var(--wine);
+    font-style: italic;
+    text-align: right;
+}
+
+/* his the orical  */
+
+.illustration-spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    margin: 55px 0;
+}
+
+.illustration-spread figure {
+    margin: 0;
+    padding: 15px;
+    background: #d3c09a;
+    box-shadow: 3px 5px 13px #30231540;
+}
+
+.illustration-spread figure:nth-child(1) {
+    transform: rotate(-2deg);
+}
+
+.illustration-spread figure:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.illustration-spread img {
+    display: block;
+    width: 100%;
+    height: 270px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+
 
 .note {
-    position: relative;
     margin: 35px 0;
-    padding: 25px 32px;
-
-    background:
-        linear-gradient(135deg, #d7c49c, #ead9b6);
-
-    border: 1px solid var(--gold-dark);
-    border-left: 5px solid var(--burgundy);
-
-    color: #51432e;
+    padding: 25px 30px;
+    background: #d5c39d;
+    border-left: 4px solid var(--wine);
     font-family: 'IM Fell English', serif;
-    font-size: 19px;
     font-style: italic;
-
-    box-shadow: 4px 6px 12px #392b1d25;
 }
 
-.note::before {
-    content: "✧  A NOTE";
-    display: block;
-    margin-bottom: 10px;
-    color: var(--burgundy);
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    font-style: normal;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
 
 
 .columns {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-    margin: 25px 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
 }
 
-/* entries */
+
 
 .entry {
-    position: relative;
-    padding: 17px 22px;
-    margin: 12px 0;
-
-    background:
-        linear-gradient(135deg, #f2e4c4, #e4d0a8);
-
-    border: 1px solid #a58a58;
-
-    box-shadow:
-        inset 0 0 15px #94794a18,
-        3px 4px 8px #33271920;
-
-    transition:
-        transform .25s ease,
-        box-shadow .25s ease;
-}
-
-.entry:hover {
-    transform: translateY(-3px);
-    box-shadow: 4px 8px 15px #33271935;
+    padding: 12px 0 18px;
+    margin: 15px 0;
+    border-bottom: 1px dotted #9a8051;
 }
 
 .entry h3 {
     margin-top: 0;
 }
 
-/* smol text */
+
+
+ul {
+    padding-left: 25px;
+}
+
+li {
+    margin: 5px 0;
+    padding-left: 5px;
+}
+
+li::marker {
+    color: var(--wine);
+}
+
+
 
 .small {
-    display: inline-block;
-    margin-top: 5px;
-    color: var(--muted-ink);
+    color: var(--muted);
     font-family: 'IM Fell English', serif;
     font-size: 15px;
     font-style: italic;
 }
 
-/* lists*/
 
-ul {
-    padding-left: 30px;
+
+.rule {
+    border: none;
+    border-top: 1px solid var(--gold);
+    margin: 40px 0;
 }
 
-li {
-    padding-left: 5px;
-    margin: 5px 0;
-}
 
-li::marker {
-    color: var(--burgundy);
-    content: "✦  ";
-    font-size: 12px;
-}
-
-/* kink-- oh no wait i mean links*/
 
 a {
-    color: var(--burgundy);
-    text-decoration-color: var(--gold-dark);
-    text-decoration-thickness: 1px;
+    color: var(--wine);
     text-underline-offset: 4px;
-    transition: color .2s ease;
 }
 
 a:hover {
-    color: var(--forest);
-    text-decoration-thickness: 2px;
+    color: var(--green);
 }
 
-/* back limk*/
+
 
 .back {
     display: block;
     width: fit-content;
-    margin: 55px auto 0;
+    margin: 60px auto 0;
     padding: 12px 25px;
-
-    color: var(--parchment-light);
-    background: var(--burgundy-dark);
-
-    border: 1px solid var(--gold);
-    outline: 1px solid var(--gold-dark);
-    outline-offset: 3px;
-
+    background: var(--green);
+    color: var(--paper-light);
     font-family: 'Cinzel', serif;
     font-size: 13px;
-    letter-spacing: 1px;
     text-decoration: none;
-
-    transition: .25s ease;
+    letter-spacing: 1px;
 }
 
 .back:hover {
+    background: var(--wine);
     color: white;
-    background: var(--forest);
-    transform: translateY(-2px);
 }
 
 
@@ -392,38 +321,11 @@ a:hover {
 .footer {
     margin-top: 45px;
     padding-top: 20px;
-
-    border-top: 1px solid var(--gold-dark);
-
-    color: var(--muted-ink);
-    font-family: 'IM Fell English', serif;
-    font-size: 16px;
-    font-style: italic;
+    border-top: 1px solid var(--gold);
     text-align: center;
-}
-
-.footer::before {
-    content: "✦  ❧  ✦";
-    display: block;
-    margin-bottom: 12px;
-    color: var(--gold-dark);
-    font-size: 23px;
-    letter-spacing: 8px;
-}
-
-
-
-::-webkit-scrollbar {
-    width: 11px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--forest);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--gold-dark);
-    border: 2px solid var(--forest);
+    color: var(--muted);
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
 }
 
 
@@ -434,35 +336,24 @@ a:hover {
     }
 
     .book {
-        padding: 55px 30px;
+        padding: 45px 28px;
     }
 
-    .book::before {
-        inset: 10px;
+    .castle-plate {
+        margin: 35px 0;
     }
 
+    .map-and-note,
+    .illustration-spread,
     .columns {
         grid-template-columns: 1fr;
-        gap: 5px;
+    }
+
+    .illustration-spread img {
+        height: 230px;
     }
 
     h2 {
-        font-size: 17px;
-        letter-spacing: 1px;
-    }
-
-    h2::before,
-    h2::after {
-        margin: 0 5px;
-    }
-
-    .top-note {
-        font-size: 10px;
-        letter-spacing: 3px;
-    }
-
-    .top-note::before,
-    .top-note::after {
-        padding: 0 5px;
+        font-size: 22px;
     }
 }
