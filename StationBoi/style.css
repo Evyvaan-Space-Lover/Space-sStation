@@ -2108,6 +2108,12 @@ body {
 
 .sticker-rebel {
     position: absolute !important;
+    display: block !important;
+    height: auto !important;
     max-width: 130px !important;
     max-height: 130px !important;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(2px 3px 3px #0009);
 }
+
