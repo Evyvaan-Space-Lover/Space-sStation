@@ -102,7 +102,7 @@ async function buildHarryPotterWall() {
         // Four lanes, up to 160 photographs
         images = images.slice(0, 160);
 
-        const lanes = 4;
+      
         const rows = Math.ceil(images.length / lanes);
 
         images.forEach((image, index) => {
@@ -124,18 +124,19 @@ async function buildHarryPotterWall() {
 
             picture.style.top = `${verticalPosition}%`;
 
-            const offset = 5 + Math.random() * 9;
+            const lane = index % 4;
+const row = Math.floor(index / 4);
 
-            if (lane === 0) {
-                picture.style.left = `${offset}px`;
-            } else if (lane === 1) {
-                picture.style.left = `${65 + offset}px`;
-            } else if (lane === 2) {
-                picture.style.right = `${65 + offset}px`;
-            } else {
-                picture.style.right = `${offset}px`;
-            }
+const verticalPosition =
+    ((row + Math.random() * 1.5) / rows) * 96 + 2;
 
+picture.style.top = `${verticalPosition}%`;
+
+if (lane < 2) {
+    picture.style.left = `${Math.random() * 100 + 5}px`;
+} else {
+    picture.style.right = `${Math.random() * 100 + 5}px`;
+}
             picture.style.setProperty(
                 "--tilt",
                 `${Math.random() * 14 - 7}deg`
@@ -151,19 +152,7 @@ async function buildHarryPotterWall() {
             });
 
             wall.appendChild(picture);
-          const lane = index % 4;
-const row = Math.floor(index / 4);
-
-const verticalPosition =
-    ((row + Math.random() * 1.5) / rows) * 96 + 2;
-
-picture.style.top = `${verticalPosition}%`;
-
-if (lane < 2) {
-    picture.style.left = `${Math.random() * 100 + 5}px`;
-} else {
-    picture.style.right = `${Math.random() * 100 + 5}px`;
-}
+          
         });
 
         console.log(`Loaded ${images.length} Harry Potter-related images.`);
