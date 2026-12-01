@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,49 +23,60 @@
 
     <main class="project-layout">
 
-        <section class="project-masthead">
-            <div class="project-masthead-top">
-                <span class="project-stamp">{{ title | upper }}</span>
-                <span class="project-status">{{ status }}</span>
+        <aside class="project-side-note">
+
+            <div class="project-side-card project-side-card-alt">
+                <span class="project-side-label">STATUS</span>
+                <strong>{{ status }}</strong>
             </div>
 
-            <h1>{{ title }}</h1>
-
-            <p class="project-summary">{{ summary }}</p>
-
-            {% if github %}
-            <a class="project-source-link" href="{{ github }}" target="_blank" rel="noopener noreferrer">
-                SOURCE REPOSITORY ↗
+            <a class="project-back-link" href="/projects.html">
+                ← ALL PROJECTS
             </a>
-            {% endif %}
 
-            <div class="project-tools">
-                {% for tool in technologies %}
-                <span>{{ tool }}</span>
-                {% endfor %}
-            </div>
-        </section>
+        </aside>
 
+        <div class="project-main-column">
 
-                <div class="project-side-card project-side-card-alt">
-                    <span class="project-side-label">STATUS</span>
-                    <strong>{{ status }}</strong>
+            <section class="project-masthead">
+
+                <div class="project-masthead-top">
+                    <span class="project-stamp">{{ title | upper }}</span>
+                    <span class="project-status">{{ status }}</span>
                 </div>
 
-                <a class="project-back-link" href="/projects.html">
-                    ← ALL PROJECTS
+                <h1>{{ title }}</h1>
+
+                <p class="project-summary">{{ summary }}</p>
+
+                {% if github %}
+                <a class="project-source-link"
+                   href="{{ github }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    SOURCE REPOSITORY ↗
                 </a>
-            </aside>
+                {% endif %}
 
-            <article class="project-article">
-                {{ content | safe }}
-            </article>
+                <div class="project-tools">
+                    {% for tool in technologies %}
+                    <span>{{ tool }}</span>
+                    {% endfor %}
+                </div>
 
-        </div>
+            </section>
 
-        <div class="project-bottom-bar">
-            <span>END OF FILE ✦</span>
-            <a href="/projects.html">BACK TO PROJECT ARCHIVE ↑</a>
+            <div class="project-content-wrap">
+                <article class="project-article">
+                    {{ content | safe }}
+                </article>
+            </div>
+
+            <div class="project-bottom-bar">
+                <span>END OF FILE ✦</span>
+                <a href="/projects.html">BACK TO PROJECT ARCHIVE ↑</a>
+            </div>
+
         </div>
 
     </main>
