@@ -1,4 +1,4 @@
-Space Station
+# Space's Station Website
 
 <p align="center">
   <a href="https://spacestation-6xp.pages.dev/">
