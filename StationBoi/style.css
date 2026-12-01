@@ -1723,3 +1723,124 @@ footer {
         font-size: 27px;
     }
 }
+
+
+.book {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-left: 205px;
+    padding-right: 205px;
+    box-sizing: border-box;
+}
+
+.hp-asset-wall {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.book > *:not(.hp-asset-wall) {
+    position: relative;
+    z-index: 2;
+}
+
+/* BIGGER PHOTOGRAPHS */
+.hp-photo {
+    position: absolute;
+    display: block;
+
+    width: var(--photo-width);
+    height: 145px;
+
+    object-fit: cover;
+    padding: 7px;
+
+    background: #e9d9b7;
+    border: 1px solid #80643c;
+
+    box-shadow:
+        3px 6px 12px #20160e77,
+        0 0 0 1px #c1a77b;
+
+    transform: rotate(var(--tilt));
+    opacity: .97;
+    filter: sepia(.08) contrast(1.06);
+}
+
+/* VARIED PHOTO SIZES */
+.hp-photo:nth-child(3n) {
+    height: 190px;
+}
+
+.hp-photo:nth-child(4n) {
+    height: 115px;
+}
+
+.hp-photo:nth-child(5n) {
+    height: 220px;
+}
+
+.hp-photo:nth-child(8n) {
+    height: 165px;
+    border: 3px double #80643c;
+}
+
+/* Make the side lanes wider */
+@media (min-width: 701px) {
+    .hp-photo {
+        width: 145px !important;
+    }
+
+    .hp-photo:nth-child(3n) {
+        width: 175px !important;
+    }
+
+    .hp-photo:nth-child(5n) {
+        width: 190px !important;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .book {
+        padding-left: 105px;
+        padding-right: 105px;
+    }
+
+    .hp-photo {
+        width: 83px !important;
+        height: 105px;
+        padding: 4px;
+    }
+
+    .hp-photo:nth-child(3n) {
+        height: 135px;
+    }
+
+    .hp-photo:nth-child(5n) {
+        height: 155px;
+    }
+}
+
+@media (max-width: 420px) {
+    .book {
+        padding-left: 85px;
+        padding-right: 85px;
+    }
+
+    .hp-photo {
+        width: 65px !important;
+        height: 85px;
+    }
+
+    .hp-photo:nth-child(3n) {
+        height: 110px;
+    }
+
+    .hp-photo:nth-child(5n) {
+        height: 125px;
+    }
+}
