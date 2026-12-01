@@ -1323,3 +1323,157 @@ footer {
         scroll-behavior: auto;
     }
 }
+
+
+/* ---------- NEW COLOUR PALETTE ---------- */
+
+:root {
+    --ink: #182b28;
+    --purple: #174e49;
+    --pink: #e45c3c;
+    --yellow: #ffe18a;
+    --aqua: #a6e6d1;
+    --paper: #fff0cb;
+    --blue: #245b70;
+    --border-light: #f3d69b;
+}
+
+/* Main navigation */
+.topbar {
+    background: #174e49;
+    border-color: #e5c77d;
+}
+
+.topbar a {
+    color: #fff0b0;
+    background: #286d5c;
+    border-color: #b5d6a0;
+}
+
+.topbar a:hover {
+    color: #26352b;
+    background: #ffe18a;
+}
+
+/* Main panels */
+.navigation-panel,
+.status-panel,
+.visitor-panel,
+.random-panel {
+    background: #286d5c;
+    border-color: #d9c17e;
+}
+
+.about-panel,
+.nyx-project,
+.project-side-card {
+    background: #245b70;
+    border-color: #9bd5c5;
+}
+
+.links-panel,
+.projects-preview,
+.sticker-panel {
+    background: #a3d5bd;
+    border-color: #376b58;
+    color: #193b32;
+}
+
+.welcome-panel,
+.guestbook-heading {
+    background: #b84b35;
+    border-color: #f2c878;
+}
+
+.welcome-panel h1,
+.guestbook-heading h1 {
+    color: #fff0b0;
+    text-shadow: 2px 2px #713323;
+}
+
+.updates-panel,
+.button-wall-panel {
+    background: #315c49;
+    border-color: #e6c67c;
+}
+
+.now-playing {
+    background: #245b70;
+    border-color: #e6c67c;
+}
+
+.universe-panel {
+    background: #172f3b;
+    border-color: #8dcbbd;
+}
+
+.music-art {
+    background: #245b70;
+    border-color: #e6c67c;
+}
+
+/* Headings and links */
+.panel h2 {
+    color: #fff0b0;
+    background: #244b3c;
+    border-color: #c69b52;
+}
+
+a {
+    color: #ffe18a;
+}
+
+a:visited {
+    color: #f2a17b;
+}
+
+a:hover {
+    color: #fff;
+    background-color: #b84b35;
+}
+
+/* Project pages */
+.project-masthead,
+.project-bottom-bar {
+    background: #245b49;
+    border-color: #e6c67c;
+}
+
+.project-masthead h1 {
+    color: #ffe18a;
+}
+
+.project-article h2,
+.project-article h3,
+.project-article strong {
+    color: #315c49;
+}
+
+.project-article a {
+    color: #a3422e;
+}
+
+.project-article blockquote {
+    background: #e4ead4;
+    border-color: #54836b;
+}
+
+/* Footer and decorative strip */
+.page-ending,
+footer {
+    color: #fff0b0;
+    background: #245b49;
+    border-color: #e6c67c;
+}
+
+.decoration-strip {
+    color: #3d3020;
+    background: #f0c65e;
+    border-color: #fff0b0;
+}
+
+/* Selection */
+::selection {
+    color: #182b28;
+    background: #ffe18a;
+}
