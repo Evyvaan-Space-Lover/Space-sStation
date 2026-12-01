@@ -357,3 +357,47 @@ a:hover {
         font-size: 22px;
     }
 }
+
+
+.hogwarts-page img,
+.book img {
+    max-width: 100%;
+    height: auto;
+}
+
+.magic-border .ornament {
+    position: absolute;
+    width: 105px;
+    height: 135px;
+    object-fit: cover;
+    opacity: 0.85;
+}
+
+.castle-plate img {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    max-height: 300px;
+    object-fit: cover;
+    margin: 0 auto;
+}
+
+.entry img,
+.note img {
+    max-width: 145px;
+    max-height: 170px;
+    object-fit: cover;
+}
+
+@media (max-width: 650px) {
+    .magic-border .ornament {
+        width: 55px;
+        height: 75px;
+    }
+
+    .entry img,
+    .note img {
+        max-width: 95px;
+        max-height: 115px;
+    }
+}
