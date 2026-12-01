@@ -1,7 +1,7 @@
 # Space's Station Website
 
 <p align="center">
-  <a href="https://spacestation-6xp.pages.dev/"><strong>VISIT THE SITE</strong></a>
+  <a href="https://spacestation-6xp.pages.dev/"><strong><i>la website</i></strong></a>
 </p>
 
 Space Station is my personal website, built to be more than just a portfolio. It's a place where I can document projects, share things I've written, collect memories, experiment with web development and put random things on the internet.
@@ -56,7 +56,7 @@ A few views of the actual website. These aren't mockups; they're screenshots fro
 
 ![Homepage details](docs/screenshots/homepage-details.png)
 
-![Full homepage view](docs/screenshots/homepage-full.png)
+![Full homepage view](docs/screenshots/Screenshot_20261202-004606.Chrome.png)
 
 </details>
 
