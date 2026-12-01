@@ -138,20 +138,16 @@ if (visitorCount) {
 // 
 
 
+
 async function loadStickerWall() {
     const wall = document.getElementById("sticker-wall");
     if (!wall) return;
 
     try {
         const response = await fetch("/decoration-assets.json");
-
-        if (!response.ok) {
-            throw new Error("Sticker assets unavailable");
-        }
+        if (!response.ok) throw new Error("Sticker assets unavailable");
 
         const assets = await response.json();
-
-        // Shuffle the available images.
         const shuffled = [...assets].sort(() => Math.random() - 0.5);
 
         shuffled.forEach((src) => {
@@ -163,12 +159,16 @@ async function loadStickerWall() {
             img.loading = "lazy";
             img.decoding = "async";
 
-            // no negarive margins bro
-            const size = 65 + Math.random() * 55;
+            const width = Math.min(
+                90,
+                Math.max(40, wall.clientWidth * (0.35 + Math.random() * 0.25))
+            );
 
-            img.style.width = `${size}px`;
-            img.style.transform =
-                `rotate(${Math.random() * 20 - 10}deg)`;
+            img.style.width = `${width}px`;
+            img.style.left = `${Math.random() * Math.max(0, wall.clientWidth - width)}px`;
+            img.style.top = `${Math.random() * 285}px`;
+            img.style.transform = `rotate(${Math.random() * 40 - 20}deg)`;
+            img.style.zIndex = Math.floor(Math.random() * 10);
 
             wall.appendChild(img);
         });
@@ -179,5 +179,6 @@ async function loadStickerWall() {
     }
 }
 
-
 loadStickerWall();
+
+
