@@ -10,7 +10,7 @@ function findImages(directory, base = "") {
         const relativePath = path.join(base, entry.name);
 
         if (entry.isDirectory()) {
-            if (entry.name === "backgrounds") continue;
+            if (["backgrounds", "uploads"].includes(entry.name)) continue;
 
             files.push(
                 ...findImages(fullPath, relativePath)
