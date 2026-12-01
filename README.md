@@ -209,97 +209,55 @@ Project structure
 The repository is organised into a website directory and a few supporting directories.
 
 Space-sStation/
-
 │
-
 ├── README.md
-
 │
-
 ├── admin/
-
 │   ├── config.yml
-
 │   └── index.html
-
 │
 ├── StationBoi/
-
 │   │
-
 │   ├── index.njk
-
 │   ├── projects.njk
-
 │   ├── articles.njk
-
 │   ├── scrapbook.njk
-
 │   ├── field-notes.njk
-
 │   ├── guestbook.njk
-
 │   ├── observatory.html
-
 │   ├── contact.html
-
 │   ├── hogwarts.html
-
 │   │
 │   ├── style.css
-
 │   ├── script.js
-
 │   ├── guestbook.js
-
 │   ├── hogwarts-assets.js
-
 │   ├── Hogwarts.css
 │   │
-
 │   ├── eleventy.config.js
-
 │   ├── package.json
 │   │
-
 │   ├── _includes/
-
 │   │   ├── content-page.njk
-
 │   │   ├── project-page.njk
-
 │   │   └── scrapbook-page.njk
-
 │   │
-
 │   ├── content/
-
 │   │   ├── projects/
-
 │   │   ├── articles/
-
 │   │   ├── scrapbook/
-
 │   │   ├── field-notes/
-
 │   │   └── updates/
 │   │
 │   ├── assets/
-
 │   │   ├── backgrounds/
-
 │   │   └── uploads/
-
 │   │
 │   └── functions/
-
 │       └── api/
-
 │           └── guestbook.js
-
 │
 └── content/
-
     └── CMS collection configuration files
 
 
