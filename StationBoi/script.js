@@ -152,7 +152,7 @@ async function loadStickerWall() {
         const shuffled = [...assets].sort(() => Math.random() - 0.5);
 
         //  3% chance.
-        const rebellion = Math.random() < 0.50;
+        const rebellion = Math.random() < 0.25;
 
         if (rebellion) {
             const pageWidth = document.documentElement.clientWidth;
