@@ -139,6 +139,7 @@ if (visitorCount) {
 
 
 
+
 async function loadStickerWall() {
     const wall = document.getElementById("sticker-wall");
     if (!wall) return;
@@ -150,32 +151,46 @@ async function loadStickerWall() {
         const assets = await response.json();
         const shuffled = [...assets].sort(() => Math.random() - 0.5);
 
+        //  3% chance.
+        const rebellion = Math.random() < 0.03;
 
-        // 3% chance of a sticker rebellion.
-        const stickerRebellion = Math.random() < 0.03;
-        
+        if (rebellion) {
+            const pageWidth = document.documentElement.clientWidth;
+            const pageHeight = document.documentElement.scrollHeight;
+
+            shuffled.forEach((src) => {
+                const img = document.createElement("img");
+
+                img.src = src;
+                img.alt = "";
+                img.className = "sticker-rebel";
+                img.loading = "eager";
+                img.decoding = "async";
+
+                const width = 40 + Math.random() * 85;
+
+                img.style.width = `${width}px`;
+                img.style.left = `${Math.random() * Math.max(0, pageWidth - width)}px`;
+                img.style.top = `${Math.random() * Math.max(0, pageHeight - 100)}px`;
+                img.style.transform = `rotate(${Math.random() * 70 - 35}deg)`;
+                img.style.zIndex = Math.floor(Math.random() * 100);
+
+                document.body.appendChild(img);
+            });
+
+            console.log("THE STICKERS HAVE ESCAPED.");
+            return;
+        }
+
+        // Normal sticker wall.
         const placed = [];
 
         shuffled.forEach((src, index) => {
-          
             const img = document.createElement("img");
 
             img.src = src;
             img.alt = "";
             img.className = "wall-sticker";
-            if (stickerRebellion) {
-    img.classList.add("sticker-rebel");
-
-    img.style.position = "absolute";
-    img.style.left = `${Math.random() * 90}%`;
-    img.style.top = `${Math.random() * 90}%`;
-    img.style.width = `${35 + Math.random() * 100}px`;
-    img.style.transform = `rotate(${Math.random() * 100 - 50}deg)`;
-    img.style.zIndex = Math.floor(Math.random() * 100);
-
-    wall.appendChild(img);
-    return;
-            }
             img.loading = "lazy";
             img.decoding = "async";
 
@@ -187,12 +202,10 @@ async function loadStickerWall() {
             let y = 0;
             let bestScore = -Infinity;
 
-            // Try several positions and prefer less-covered areas.
             for (let attempt = 0; attempt < 18; attempt++) {
                 const testX = Math.random() * maxX;
                 const testY = Math.random() * maxY;
-
-                let score = 0;
+                let score = Math.random() * 5;
 
                 for (const other of placed) {
                     const dx = Math.abs(testX - other.x);
@@ -201,8 +214,6 @@ async function loadStickerWall() {
                     if (dx < 12 && dy < 12) score -= 100;
                     else if (dx < 45 && dy < 45) score -= 12;
                 }
-
-                score += Math.random() * 5;
 
                 if (score > bestScore) {
                     bestScore = score;
@@ -221,7 +232,6 @@ async function loadStickerWall() {
             wall.appendChild(img);
         });
 
-
     } catch (error) {
         console.error("Sticker wall:", error);
         wall.textContent = "the stickers escaped.";
@@ -229,5 +239,4 @@ async function loadStickerWall() {
 }
 
 loadStickerWall();
-
 
