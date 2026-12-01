@@ -150,15 +150,32 @@ async function loadStickerWall() {
         const assets = await response.json();
         const shuffled = [...assets].sort(() => Math.random() - 0.5);
 
+
+        // 3% chance of a sticker rebellion.
+        const stickerRebellion = Math.random() < 0.03;
         
         const placed = [];
 
         shuffled.forEach((src, index) => {
+          
             const img = document.createElement("img");
 
             img.src = src;
             img.alt = "";
             img.className = "wall-sticker";
+            if (stickerRebellion) {
+    img.classList.add("sticker-rebel");
+
+    img.style.position = "absolute";
+    img.style.left = `${Math.random() * 90}%`;
+    img.style.top = `${Math.random() * 90}%`;
+    img.style.width = `${35 + Math.random() * 100}px`;
+    img.style.transform = `rotate(${Math.random() * 100 - 50}deg)`;
+    img.style.zIndex = Math.floor(Math.random() * 100);
+
+    wall.appendChild(img);
+    return;
+            }
             img.loading = "lazy";
             img.decoding = "async";
 
