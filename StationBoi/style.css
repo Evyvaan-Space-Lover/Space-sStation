@@ -1477,3 +1477,249 @@ footer {
     color: #182b28;
     background: #ffe18a;
 }
+
+
+/*tuff shut*/
+
+
+.book {
+    isolation: isolate;
+    overflow: visible;
+    position: relative;
+    padding-left: 110px;
+    padding-right: 110px;
+}
+
+/* A second frame, with a more irregular appearance */
+
+.book::before {
+    inset: 17px;
+    border: 3px double #9a7942;
+    outline: 1px solid #9a794280;
+    outline-offset: 5px;
+    z-index: -1;
+}
+
+/* The side margins */
+
+.magic-border {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.ornament {
+    position: absolute;
+    width: 105px;
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: sepia(.35) contrast(1.08);
+    opacity: .88;
+}
+
+.owl {
+    top: 190px;
+    left: -12px;
+    width: 115px;
+    transform: rotate(-12deg);
+}
+
+.dragon {
+    top: 520px;
+    right: -15px;
+    width: 125px;
+    transform: rotate(8deg);
+}
+
+.moon {
+    top: 850px;
+    left: -13px;
+    width: 100px;
+    transform: rotate(7deg);
+}
+
+.manuscript {
+    top: 1240px;
+    right: -12px;
+    width: 115px;
+    transform: rotate(-5deg);
+}
+
+.alchemy {
+    top: 1650px;
+    left: -10px;
+    width: 105px;
+    transform: rotate(-8deg);
+}
+
+.creature {
+    top: 2050px;
+    right: -12px;
+    width: 115px;
+    transform: rotate(9deg);
+}
+
+/* Handwritten side labels */
+
+.page-decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.corner {
+    position: absolute;
+    color: #8c6d37;
+    font-size: 44px;
+}
+
+.corner-tl {
+    top: 15px;
+    left: 18px;
+}
+
+.corner-tr {
+    top: 15px;
+    right: 18px;
+    transform: scaleX(-1);
+}
+
+.corner-bl {
+    bottom: 15px;
+    left: 18px;
+    transform: rotate(180deg);
+}
+
+.corner-br {
+    bottom: 15px;
+    right: 18px;
+    transform: rotate(180deg) scaleX(-1);
+}
+
+.side-writing {
+    position: absolute;
+    top: 50%;
+    color: #785e37;
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    writing-mode: vertical-rl;
+}
+
+.left-writing {
+    left: 25px;
+    transform: rotate(180deg);
+}
+
+.right-writing {
+    right: 25px;
+}
+
+/* Floating image treatment */
+
+.castle-plate {
+    position: relative;
+    z-index: 2;
+    margin-left: -25px;
+    margin-right: -25px;
+}
+
+.castle-plate::before {
+    content: "✦";
+    position: absolute;
+    top: -32px;
+    left: -25px;
+    color: #92743e;
+    font-size: 35px;
+}
+
+.castle-plate::after {
+    content: "HOGWARTS";
+    position: absolute;
+    bottom: 40px;
+    right: -22px;
+    padding: 8px 15px;
+    color: #f0dfb8;
+    background: #263d30;
+    border: 1px solid #c3a76b;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    transform: rotate(-4deg);
+}
+
+/* Extra manuscript texture */
+
+.note,
+.handwritten-note {
+    position: relative;
+}
+
+.note::after {
+    content: "✧";
+    position: absolute;
+    right: 12px;
+    bottom: 4px;
+    color: #977743;
+    font-size: 25px;
+}
+
+/* Section-specific visual changes */
+
+.entry:nth-child(odd) {
+    background: #e3d2ae;
+}
+
+.entry:nth-child(even) {
+    background: #d8c49b;
+    transform: rotate(.3deg);
+}
+
+.illustration-spread figure:nth-child(odd) {
+    border: 1px solid #987c4c;
+}
+
+.illustration-spread figure:nth-child(even) {
+    border: 1px solid #713c37;
+}
+
+/* Mobile: keep the decorations inside the page */
+
+@media (max-width: 650px) {
+    .book {
+        padding: 45px 27px;
+    }
+
+    .ornament {
+        width: 65px;
+        opacity: .6;
+    }
+
+    .owl {
+        top: 150px;
+        left: -10px;
+    }
+
+    .dragon {
+        top: 480px;
+        right: -10px;
+    }
+
+    .moon,
+    .manuscript,
+    .alchemy,
+    .creature {
+        display: none;
+    }
+
+    .side-writing {
+        display: none;
+    }
+
+    .corner {
+        font-size: 27px;
+    }
+}
