@@ -1,0 +1,468 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap');
+
+
+:root {
+    --parchment: #e8d5ad;
+    --parchment-light: #f4e8ca;
+    --parchment-dark: #cbb58b;
+
+    --ink: #29251d;
+    --muted-ink: #6e6049;
+
+    --forest: #172f26;
+    --forest-light: #294638;
+    --burgundy: #642d35;
+    --burgundy-dark: #421c25;
+
+    --gold: #b39452;
+    --gold-light: #dfc68b;
+    --gold-dark: #80632f;
+
+    --shadow: #100e0a;
+}
+
+/* page */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 55px 18px;
+
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.65;
+
+    background:
+        radial-gradient(ellipse at 50% 15%, #514638 0%, transparent 55%),
+        linear-gradient(135deg, #171a16, #30271e 50%, #151713);
+}
+
+/* buq */
+
+.book {
+    position: relative;
+    max-width: 1000px;
+    margin: auto;
+    padding: 75px 85px;
+
+    background:
+        radial-gradient(ellipse at 15% 20%, #ffffff35, transparent 35%),
+        radial-gradient(ellipse at 85% 80%, #94794a20, transparent 40%),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 4px,
+            #8d754010 5px
+        ),
+        var(--parchment);
+
+    border: 3px double var(--gold-dark);
+
+    box-shadow:
+        0 0 0 8px var(--forest),
+        0 0 0 10px var(--gold),
+        0 0 0 14px var(--burgundy-dark),
+        0 25px 80px #000b;
+
+    overflow: hidden;
+}
+
+/* ornamental frame */
+
+.book::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid var(--gold-dark);
+    outline: 1px solid #b3945260;
+    outline-offset: 5px;
+    pointer-events: none;
+}
+
+/* corner ornamental ornaments */
+
+.book::after {
+    content: "✦";
+    position: absolute;
+    top: 19px;
+    right: 28px;
+    color: var(--gold-dark);
+    font-size: 30px;
+    pointer-events: none;
+}
+
+/* top label */
+
+.top-note {
+    position: relative;
+    text-align: center;
+    color: var(--burgundy);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.top-note::before,
+.top-note::after {
+    content: "✧";
+    color: var(--gold-dark);
+    padding: 0 15px;
+    font-size: 17px;
+}
+
+/* title */
+
+h1 {
+    position: relative;
+    margin: 30px 0 0;
+
+    color: var(--forest);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 8vw, 78px);
+    font-weight: 600;
+    letter-spacing: 5px;
+    line-height: 1.2;
+    text-align: center;
+
+    text-shadow:
+        1px 1px 0 #fff2,
+        2px 3px 0 #8b744333;
+}
+
+h1::after {
+    content: "✦  ❧  ✦";
+    display: block;
+    margin-top: 15px;
+    color: var(--gold-dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 12px;
+}
+
+/* title (but sub) */
+
+.subtitle {
+    margin: 15px 0 35px;
+    color: var(--muted-ink);
+    font-family: 'IM Fell English', serif;
+    font-size: 19px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* segregators lmao */
+
+.rule {
+    height: 18px;
+    margin: 40px 0;
+    border: 0;
+    border-top: 2px solid var(--gold-dark);
+    position: relative;
+}
+
+.rule::after {
+    content: "✧  ❖  ✧";
+    position: relative;
+    display: table;
+    margin: -17px auto 0;
+    padding: 0 18px;
+    background: var(--parchment);
+    color: var(--gold-dark);
+    font-size: 22px;
+    letter-spacing: 8px;
+}
+
+/* section headings*/
+
+h2 {
+    position: relative;
+    margin: 55px 0 22px;
+    padding: 13px 18px;
+
+    color: var(--parchment-light);
+    background:
+        linear-gradient(90deg, var(--forest), var(--forest-light), var(--forest));
+
+    border: 1px solid var(--gold);
+    outline: 1px solid var(--gold-dark);
+    outline-offset: 3px;
+
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-align: center;
+
+    box-shadow: 0 5px 12px #30251530;
+}
+
+h2::before,
+h2::after {
+    content: "✦";
+    color: var(--gold-light);
+    margin: 0 15px;
+    font-size: 15px;
+}
+
+/* smol headings */
+
+h3 {
+    margin: 22px 0 5px;
+    color: var(--burgundy);
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+h3::before {
+    content: "❧ ";
+    color: var(--gold-dark);
+}
+
+/* bidy text*/
+
+p {
+    margin: 12px 0;
+}
+
+p::selection,
+h1::selection,
+h2::selection,
+h3::selection {
+    color: white;
+    background: var(--burgundy);
+}
+
+.note {
+    position: relative;
+    margin: 35px 0;
+    padding: 25px 32px;
+
+    background:
+        linear-gradient(135deg, #d7c49c, #ead9b6);
+
+    border: 1px solid var(--gold-dark);
+    border-left: 5px solid var(--burgundy);
+
+    color: #51432e;
+    font-family: 'IM Fell English', serif;
+    font-size: 19px;
+    font-style: italic;
+
+    box-shadow: 4px 6px 12px #392b1d25;
+}
+
+.note::before {
+    content: "✧  A NOTE";
+    display: block;
+    margin-bottom: 10px;
+    color: var(--burgundy);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 25px 0;
+}
+
+/* entries */
+
+.entry {
+    position: relative;
+    padding: 17px 22px;
+    margin: 12px 0;
+
+    background:
+        linear-gradient(135deg, #f2e4c4, #e4d0a8);
+
+    border: 1px solid #a58a58;
+
+    box-shadow:
+        inset 0 0 15px #94794a18,
+        3px 4px 8px #33271920;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.entry:hover {
+    transform: translateY(-3px);
+    box-shadow: 4px 8px 15px #33271935;
+}
+
+.entry h3 {
+    margin-top: 0;
+}
+
+/* smol text */
+
+.small {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--muted-ink);
+    font-family: 'IM Fell English', serif;
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* lists*/
+
+ul {
+    padding-left: 30px;
+}
+
+li {
+    padding-left: 5px;
+    margin: 5px 0;
+}
+
+li::marker {
+    color: var(--burgundy);
+    content: "✦  ";
+    font-size: 12px;
+}
+
+/* kink-- oh no wait i mean links*/
+
+a {
+    color: var(--burgundy);
+    text-decoration-color: var(--gold-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color .2s ease;
+}
+
+a:hover {
+    color: var(--forest);
+    text-decoration-thickness: 2px;
+}
+
+/* back limk*/
+
+.back {
+    display: block;
+    width: fit-content;
+    margin: 55px auto 0;
+    padding: 12px 25px;
+
+    color: var(--parchment-light);
+    background: var(--burgundy-dark);
+
+    border: 1px solid var(--gold);
+    outline: 1px solid var(--gold-dark);
+    outline-offset: 3px;
+
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    transition: .25s ease;
+}
+
+.back:hover {
+    color: white;
+    background: var(--forest);
+    transform: translateY(-2px);
+}
+
+
+
+.footer {
+    margin-top: 45px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--gold-dark);
+
+    color: var(--muted-ink);
+    font-family: 'IM Fell English', serif;
+    font-size: 16px;
+    font-style: italic;
+    text-align: center;
+}
+
+.footer::before {
+    content: "✦  ❧  ✦";
+    display: block;
+    margin-bottom: 12px;
+    color: var(--gold-dark);
+    font-size: 23px;
+    letter-spacing: 8px;
+}
+
+
+
+::-webkit-scrollbar {
+    width: 11px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--forest);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold-dark);
+    border: 2px solid var(--forest);
+}
+
+
+
+@media (max-width: 650px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    .book {
+        padding: 55px 30px;
+    }
+
+    .book::before {
+        inset: 10px;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    h2 {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    h2::before,
+    h2::after {
+        margin: 0 5px;
+    }
+
+    .top-note {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .top-note::before,
+    .top-note::after {
+        padding: 0 5px;
+    }
+}
