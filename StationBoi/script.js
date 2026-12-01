@@ -1,5 +1,3 @@
-
-
 const clock = document.getElementById("local-clock");
 
 if (clock) {
@@ -23,7 +21,7 @@ async function loadAPOD() {
 
     try {
         const response = await fetch(
-            "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY"
+            "https://science.nasa.gov/wp-json/wp/v2/apod-basic/?api_key=DEMO_KEY"
         );
 
         if (!response.ok) {
@@ -31,18 +29,6 @@ async function loadAPOD() {
         }
 
         const data = await response.json();
-
-        const media = data.media_type === "video"
-            ? `<iframe
-                src="${data.url}"
-                width="100%"
-                height="350"
-                allowfullscreen>
-               </iframe>`
-            : `<img
-                src="${data.url}"
-                alt="${data.title}"
-                style="width:100%; border:3px ridge #fff;">`;
 
         const title = document.createElement("h3");
         title.textContent = data.title;
@@ -53,21 +39,35 @@ async function loadAPOD() {
         const explanation = document.createElement("p");
         explanation.textContent = data.explanation;
 
-        container.replaceChildren(
-            title,
-            date
-        );
+        container.replaceChildren(title, date);
 
-        const mediaWrapper = document.createElement("div");
-        mediaWrapper.innerHTML = media;
-        container.appendChild(mediaWrapper);
+        if (data.media_type === "image" && data.hdurl) {
+            const img = document.createElement("img");
+            img.src = data.hdurl;
+            img.alt = data.alt || data.title;
+            img.style.width = "100%";
+            img.style.border = "3px ridge #fff";
+            img.loading = "lazy";
+
+            container.appendChild(img);
+        } else {
+            const link = document.createElement("a");
+            link.href = data.permalink;
+            link.textContent = "View today's APOD on NASA";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            container.appendChild(link);
+        }
+
         container.appendChild(explanation);
 
     } catch (error) {
-        container.textContent = "NASA transmission failed.";
         console.error("APOD:", error);
+        container.textContent =
+            `NASA transmission failed: ${error.message}`;
     }
 }
+
 
 async function loadISS() {
     const container = document.getElementById("iss-position");
