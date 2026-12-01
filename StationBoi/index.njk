@@ -70,29 +70,30 @@ permalink: index.html
                 </div>
             </section>
 
-            <section class="panel updates-panel">
-                <h2>What's new?</h2>
+            
+<section class="panel updates-panel">
+    <h2>What's new?</h2>
 
-                {% for update in collections.homepageUpdates %}
-                <article class="update">
-                    {% if update.data.date %}
-                        <time>{{ update.data.date | readableDate }}</time>
-                    {% endif %}
+    <div class="updates-list">
+        {% for update in collections.homepageUpdates %}
+        <article class="update">
+            <div class="update-date">
+                {% if update.data.date %}
+                    <time>{{ update.data.date | readableDate }}</time>
+                {% endif %}
+            </div>
 
-                    <div class="update-content">
-                        <h3>{{ update.data.title }}</h3>
-                        <div>{{ update.templateContent | safe }}</div>
-                    </div>
-                </article>
-                {% else %}
-                <article class="update">
-                    <div class="update-content">
-                        <p>Nothing new just yet. Check back soon!</p>
-                    </div>
-                </article>
-                {% endfor %}
+            <div class="update-content">
+                <h3>{{ update.data.title }}</h3>
+                <div>{{ update.templateContent | safe }}</div>
+            </div>
+        </article>
+        {% else %}
+        <p>Nothing new just yet!</p>
+        {% endfor %}
+    </div>
+</section>
 
-            </section>
 
             <section class="panel button-wall-panel">
                 <h2>88×31 BUTTON ZONE!!</h2>
@@ -167,11 +168,13 @@ permalink: index.html
                 </iframe>
             </section>
 
-            <section class="panel sticker-panel">
-                <h2>THE STICKER WALL!!!!</h2>
-                <p>yes</p>
-                <div id="sticker-wall"></div>
-            </section>
+<section class="panel sticker-panel">
+    <h2>THE STICKER WALL!!!!</h2>
+    <p>yes</p>
+    <div id="sticker-wall"></div>
+    <p class="sticker-footer">tuff images</p>
+</section>
+
 
             <section class="panel visitor-panel">
                 <h2>Visitor log ✦</h2>
