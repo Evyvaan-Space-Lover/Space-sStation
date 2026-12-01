@@ -2096,3 +2096,18 @@ body {
     }
 }
 
+
+/* sticker rebel*/
+#sticker-wall:has(.sticker-rebel) {
+    position: relative;
+    height: 650px;
+    min-height: 650px;
+    overflow: visible;
+    background: #123d70;
+}
+
+.sticker-rebel {
+    position: absolute !important;
+    max-width: 130px !important;
+    max-height: 130px !important;
+}
