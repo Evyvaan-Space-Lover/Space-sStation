@@ -13,6 +13,7 @@ if (clock) {
     setInterval(updateClock, 1000);
 }
 
+
 async function loadAPOD() {
     const container = document.getElementById("apod");
     if (!container) return;
@@ -30,41 +31,51 @@ async function loadAPOD() {
 
         const data = await response.json();
 
+        // NASA returns an array!
+        const apod = Array.isArray(data) ? data[0] : data;
+
+        if (!apod) throw new Error("No APOD data received.");
+
         const title = document.createElement("h3");
-        title.textContent = data.title;
+        title.textContent = apod.title;
 
         const date = document.createElement("p");
-        date.textContent = data.date;
-
-        const explanation = document.createElement("p");
-        explanation.textContent = data.explanation;
+        date.textContent = apod.date;
 
         container.replaceChildren(title, date);
 
-        if (data.media_type === "image" && data.hdurl) {
-            const img = document.createElement("img");
-            img.src = data.hdurl;
-            img.alt = data.alt || data.title;
-            img.style.width = "100%";
-            img.style.border = "3px ridge #fff";
-            img.loading = "lazy";
-
-            container.appendChild(img);
-        } else {
+        // ACTUAL IMAGE ON THE WEBSITE
+        if (apod.media_type === "image" && apod.hdurl) {
             const link = document.createElement("a");
-            link.href = data.permalink;
-            link.textContent = "View today's APOD on NASA";
+            link.href = apod.permalink;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
+
+            const img = document.createElement("img");
+            img.src = apod.hdurl;
+            img.alt = apod.alt || apod.title;
+            img.style.width = "100%";
+            img.style.height = "auto";
+            img.style.border = "3px ridge white";
+            img.loading = "lazy";
+
+            link.appendChild(img);
             container.appendChild(link);
+        } else {
+            const message = document.createElement("p");
+            message.textContent = "Today's APOD is not an image.";
+            container.appendChild(message);
         }
+
+        const explanation = document.createElement("div");
+        explanation.className = "apod-explanation";
+        explanation.innerHTML = apod.explanation;
 
         container.appendChild(explanation);
 
     } catch (error) {
         console.error("APOD:", error);
-        container.textContent =
-            `NASA transmission failed: ${error.message}`;
+        container.textContent = `NASA transmission failed: ${error.message}`;
     }
 }
 
