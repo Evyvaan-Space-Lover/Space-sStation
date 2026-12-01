@@ -151,6 +151,19 @@ async function buildHarryPotterWall() {
             });
 
             wall.appendChild(picture);
+          const lane = index % 4;
+const row = Math.floor(index / 4);
+
+const verticalPosition =
+    ((row + Math.random() * 1.5) / rows) * 96 + 2;
+
+picture.style.top = `${verticalPosition}%`;
+
+if (lane < 2) {
+    picture.style.left = `${Math.random() * 100 + 5}px`;
+} else {
+    picture.style.right = `${Math.random() * 100 + 5}px`;
+}
         });
 
         console.log(`Loaded ${images.length} Harry Potter-related images.`);
