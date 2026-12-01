@@ -137,20 +137,24 @@ if (visitorCount) {
 
 // 
 
+
 async function loadStickerWall() {
     const wall = document.getElementById("sticker-wall");
     if (!wall) return;
 
     try {
         const response = await fetch("/decoration-assets.json");
-        if (!response.ok) throw new Error("Sticker assets unavailable");
+
+        if (!response.ok) {
+            throw new Error("Sticker assets unavailable");
+        }
 
         const assets = await response.json();
 
-        // Shuffle ALL assets
+        // Shuffle the available images.
         const shuffled = [...assets].sort(() => Math.random() - 0.5);
 
-        shuffled.forEach((src, index) => {
+        shuffled.forEach((src) => {
             const img = document.createElement("img");
 
             img.src = src;
@@ -159,15 +163,12 @@ async function loadStickerWall() {
             img.loading = "lazy";
             img.decoding = "async";
 
-            const size = 45 + Math.random() * 95;
+            // no negarive margins bro
+            const size = 65 + Math.random() * 55;
 
             img.style.width = `${size}px`;
-            img.style.transform = `
-                rotate(${Math.random() * 50 - 25}deg)
-                scale(${0.8 + Math.random() * 0.5})
-            `;
-
-            img.style.margin = `${-8 - Math.random() * 18}px`;
+            img.style.transform =
+                `rotate(${Math.random() * 20 - 10}deg)`;
 
             wall.appendChild(img);
         });
@@ -177,5 +178,6 @@ async function loadStickerWall() {
         wall.textContent = "the stickers escaped.";
     }
 }
+
 
 loadStickerWall();
