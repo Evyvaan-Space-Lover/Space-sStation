@@ -1,4 +1,3 @@
-
 ---
 permalink: index.html
 ---
@@ -69,84 +68,87 @@ permalink: index.html
                     </p>
                     <p>Feel free to explore. There is quite a lot here.</p>
                 </div>
-
-            
             </section>
 
             <section class="panel updates-panel">
                 <h2>What's new?</h2>
 
                 {% for update in collections.homepageUpdates %}
-    <article class="update">
-        {% if update.data.date %}
-            <time>{{ update.data.date | readableDate }}</time>
-        {% endif %}
+                <article class="update">
+                    {% if update.data.date %}
+                        <time>{{ update.data.date | readableDate }}</time>
+                    {% endif %}
 
-        <h3>{{ update.data.title }}</h3>
-        <div>{{ update.templateContent | safe }}</div>
-    </article>
-{% else %}
-    <article class="update">
-        <p>Nothing new just yet. Check back soon!</p>
-    </article>
-{% endfor %}
+                    <div class="update-content">
+                        <h3>{{ update.data.title }}</h3>
+                        <div>{{ update.templateContent | safe }}</div>
+                    </div>
+                </article>
+                {% else %}
+                <article class="update">
+                    <div class="update-content">
+                        <p>Nothing new just yet. Check back soon!</p>
+                    </div>
+                </article>
+                {% endfor %}
 
             </section>
+
             <section class="panel button-wall-panel">
-    <h2>88×31 BUTTON ZONE!!</h2>
-    
+                <h2>88×31 BUTTON ZONE!!</h2>
 
-    <div class="button-wall">
+                <div class="button-wall">
 
-        <a class="web-button button-pink"
-           href="https://github.com/Evyvaan-Space-Lover"
-           target="_blank" rel="noopener">MY GITHUB</a>
+                    <a class="web-button button-pink"
+                       href="https://github.com/Evyvaan-Space-Lover"
+                       target="_blank" rel="noopener">MY GITHUB</a>
 
-        <a class="web-button button-green"
-           href="/projects.html">MY PROJECTS</a>
+                    <a class="web-button button-green"
+                       href="/projects.html">MY PROJECTS</a>
 
-        <a class="web-button button-blue"
-           href="https://hackclub.com/"
-           target="_blank" rel="noopener">HACK CLUB</a>
+                    <a class="web-button button-blue"
+                       href="https://hackclub.com/"
+                       target="_blank" rel="noopener">HACK CLUB</a>
 
-        <a class="web-button button-space"
-           href="https://www.nasa.gov/"
-           target="_blank" rel="noopener">NASA!!</a>
+                    <a class="web-button button-space"
+                       href="https://www.nasa.gov/"
+                       target="_blank" rel="noopener">NASA!!</a>
 
-        <a class="web-button button-purple"
-           href="/scrapbook">SCRAPBOOK</a>
+                    <a class="web-button button-purple"
+                       href="/scrapbook">SCRAPBOOK</a>
 
-        <a class="web-button button-yellow"
-           href="/observatory.html">SPACE STUFF</a>
+                    <a class="web-button button-yellow"
+                       href="/observatory.html">SPACE STUFF</a>
 
-        <a class="web-button button-red"
-           href="/articles">READ THINGS</a>
+                    <a class="web-button button-red"
+                       href="/articles">READ THINGS</a>
 
-        <a class="web-button button-aqua"
-           href="/field-notes/">FIELD NOTES</a>
+                    <a class="web-button button-aqua"
+                       href="/field-notes/">FIELD NOTES</a>
 
-        <a class="web-button button-orange"
-           href="https://archive.org/"
-           target="_blank" rel="noopener">INTERNET ARCHIVE</a>
+                    <a class="web-button button-orange"
+                       href="https://archive.org/"
+                       target="_blank" rel="noopener">INTERNET ARCHIVE</a>
 
-        <a class="web-button button-black"
-           href="https://en.wikipedia.org/"
-           target="_blank" rel="noopener">wiKIPEDIA</a>
+                    <a class="web-button button-black"
+                       href="https://en.wikipedia.org/"
+                       target="_blank" rel="noopener">wiKIPEDIA</a>
 
-        <a class="web-button button-pixel"
-           href="https://www.google.com/"
-           target="_blank" rel="noopener">SEARCH!!!</a>
+                    <a class="web-button button-pixel"
+                       href="https://www.google.com/"
+                       target="_blank" rel="noopener">SEARCH!!!</a>
 
-        <span class="web-button button-construction">
-            UNDER CONSTRUCTION
-        </span>
+                    <span class="web-button button-construction">
+                        UNDER CONSTRUCTION
+                    </span>
 
-    </div>
+                </div>
 
-    <p class="button-wall-footer">
-        lowk saw ts section on somebody else's site and yoinked it here
-    </p>
-</section>
+                <p class="button-wall-footer">
+                    lowk saw ts section on somebody else's site and yoinked it here
+                </p>
+            </section>
+
         </section>
 
         <aside class="right-column">
@@ -165,14 +167,11 @@ permalink: index.html
                 </iframe>
             </section>
 
-    <section class="panel sticker-panel">
-    <h2>THE STICKER WALL!!!!</h2>
-    <p>yes</p>
-    <div id="sticker-wall"></div>
-</section>
-
-    </div>
-</section>
+            <section class="panel sticker-panel">
+                <h2>THE STICKER WALL!!!!</h2>
+                <p>yes</p>
+                <div id="sticker-wall"></div>
+            </section>
 
             <section class="panel visitor-panel">
                 <h2>Visitor log ✦</h2>
@@ -189,7 +188,6 @@ permalink: index.html
         <p>Thanks for visiting! you're awesome and i love you &lt;3</p>
     </footer>
 
-    <!-- GoatCounter -->
     <script
         data-goatcounter="https://spaceevee.goatcounter.com/count"
         async
