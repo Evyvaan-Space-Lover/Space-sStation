@@ -150,7 +150,10 @@ async function loadStickerWall() {
         const assets = await response.json();
         const shuffled = [...assets].sort(() => Math.random() - 0.5);
 
-        shuffled.forEach((src) => {
+        
+        const placed = [];
+
+        shuffled.forEach((src, index) => {
             const img = document.createElement("img");
 
             img.src = src;
@@ -159,19 +162,48 @@ async function loadStickerWall() {
             img.loading = "lazy";
             img.decoding = "async";
 
-            const width = Math.min(
-                90,
-                Math.max(40, wall.clientWidth * (0.35 + Math.random() * 0.25))
-            );
+            const width = 48 + Math.random() * 38;
+            const maxX = Math.max(0, wall.clientWidth - width);
+            const maxY = 270;
+
+            let x = 0;
+            let y = 0;
+            let bestScore = -Infinity;
+
+            // Try several positions and prefer less-covered areas.
+            for (let attempt = 0; attempt < 18; attempt++) {
+                const testX = Math.random() * maxX;
+                const testY = Math.random() * maxY;
+
+                let score = 0;
+
+                for (const other of placed) {
+                    const dx = Math.abs(testX - other.x);
+                    const dy = Math.abs(testY - other.y);
+
+                    if (dx < 12 && dy < 12) score -= 100;
+                    else if (dx < 45 && dy < 45) score -= 12;
+                }
+
+                score += Math.random() * 5;
+
+                if (score > bestScore) {
+                    bestScore = score;
+                    x = testX;
+                    y = testY;
+                }
+            }
 
             img.style.width = `${width}px`;
-            img.style.left = `${Math.random() * Math.max(0, wall.clientWidth - width)}px`;
-            img.style.top = `${Math.random() * 285}px`;
-            img.style.transform = `rotate(${Math.random() * 40 - 20}deg)`;
-            img.style.zIndex = Math.floor(Math.random() * 10);
+            img.style.left = `${x}px`;
+            img.style.top = `${y}px`;
+            img.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+            img.style.zIndex = index;
 
+            placed.push({ x, y, width });
             wall.appendChild(img);
         });
+
 
     } catch (error) {
         console.error("Sticker wall:", error);
