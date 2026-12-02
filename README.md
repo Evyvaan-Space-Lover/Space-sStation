@@ -62,7 +62,7 @@ This houses space related features and real-time information. It:
 
 - Will add more fool stuff and webgames if mood
 
-### Scrapbook (Since Hack Club Scrapboom no more)
+### Scrapbook (Since Hack Club Scrapbook no more)
 
 This is a compilation of my personal reflections, images and recollections. Each entry is written in Markdown and can include headings, dates and categorisations, in addition to multiple images. Again, each item has its own auto-generated page.
 
