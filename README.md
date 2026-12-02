@@ -9,34 +9,34 @@ My ‘Space Station’ personal website allows me to describe my projects, publi
 Ome of the maim goals with thiw website is to well learn web dev, AND make something that d9esn't seems like AI slop. I DESPISE those slop websites with purple tailwind elements. DISGUSTING.
 My website has the CHARACTER, PERSONALITY that the old websites had. Regardless, I had lots of fun making it.
 
+---
+
 ## Screenshots
 
-Below are a selection of real site screens. (Look away if you have epilepsy ig cuz it b3 cluttered)
+A few views of the actual website. These aren't mockups; they're screenshots from the running site.
 
-Projects | Observatory
+| Projects | Observatory |
+|:--:|:--:|
+| ![Projects page](docs/screenshots/projects.png) | ![Observatory page](docs/screenshots/observatory.png) |
 
---- | ---
+| Scrapbook | Guestbook |
+|:--:|:--:|
+| ![Scrapbook page](docs/screenshots/scrapbook.png) | ![Guestbook page](docs/screenshots/guestbook.png) |
 
-![Projects screen] (docs/screenshots/projects.png) | ![Observatory screen] (docs/screenshots/observatory.png)
+| Contact | Individual scrapbook entry |
+|:--:|:--:|
+| ![Contact page](docs/screenshots/contact.png) | ![Scrapbook entry](docs/screenshots/scrapbook-entry.png) |
 
-Scrapbook | Guestbook
+<details>
+<summary>More homepage screenshots</summary>
 
---- | ---
+![Homepage details](docs/screenshots/homepage-details.png)
 
-![Scrapbook screen] (docs/screenshots/scrapbook.png) | ![Guestbook screen] (docs/screenshots/guestbook.png)
+![Full homepage view](docs/screenshots/Screenshot_20261202-004606.Chrome.png)
 
-Contact | Scrapbook entry
+</details>
 
---- | ---
-
-![Contact screen] (docs/screenshots/contact.png) | ![Scrapbook entry] (docs/screenshots/scrapbook-entry.png)
-
-### Additional homepage screenshots
-
-![Homepage details] (docs/screenshots/homepage-details.png)
-
-![Entire homepage] (docs/screenshots/Screenshot_20261202-004606.Chrome.png)
-
+---
 
 ## Features
 
@@ -109,37 +109,24 @@ Eleventy analyses the front matter and body of these files to then construct HTM
 
 Generated content is saved within the `_site/` folder.
 
-## Technologies
+## Technologies and stuff used
 
-Technology | Function
 
---- | ---
-
-HTML | Structural
-
-CSS | Design
-
-JavaScript | Interactivity and API interaction
-
-Nunjucks | Templates
-
-Eleventy 3 | Static site creation
-
-Markdown | Information
-
-Decap CMS | Web content management (browser based)
-
-Cloudflare Pages | Hosting and deployment
-
-Cloudflare Pages Functions | Guestbook backend
-
-GitHub Issues API | Guestbook entry submission and retrieval
-
-Cloudflare Turnstile | Anti-spam
-
-GoatCounter | Statistics
-
-SpotiFy Embed | Musical playlist
+| Technology | Purpose |
+|---|---|
+| HTML | Page structure |
+| CSS | Styling and layout |
+| JavaScript | Interactive features and API requests |
+| Nunjucks | Page templates |
+| Eleventy 3 | Static site generation |
+| Markdown | Content storage |
+| Decap CMS | Browser-based content management |
+| Cloudflare Pages | Website hosting and deployment |
+| Cloudflare Pages Functions | Guestbook backend |
+| GitHub Issues API | Guestbook submission storage |
+| Cloudflare Turnstile | Spam protection |
+| GoatCounter | Visitor statistics |
+| Spotify Embed | Music playlist |
 
 No front-end frameworks (such as React or Vue) are needed for this site (becuase I lowkey dunno how to implement them).
 
@@ -161,27 +148,17 @@ StationBoi/assets/uploads/
 ```
 CMS settings can be found in ‘admin/config.yml’.
 
-External services and APIs
+### External services and APIs
+| Service | Usage |
+|---|---|
+| NASA APOD endpoint | Astronomy Picture of the Day |
+| Where the ISS at API | ISS position information |
+| GitHub API | Guestbook submissions and retrieval |
+| Cloudflare Turnstile | Guestbook spam protection |
+| GoatCounter | Visitor counting |
+| Spotify | Embedded playlist |
 
-Service | Function
-
---- | ---
-
-NASA APOD endpoint | Astronomy Picture of the Day
-
-Where the ISS at API | ISS location data
-
-GitHub API | Guestbook entry submission and retrieval
-
-Cloudflare Turnstile | Anti-spam for guestbook
-
-GoatCounter | Statistics
-
-Spotify | Playlist embed
-
-Each of these services may have its own service constraints, rules and/or setup procedures. If an external service is unavailable, even if the remainder of my site is operational, the relevant feature may also cease to function.
-
-Guestbook setup
+### Guestbook setup
 
 The guestbook backend needs the following server-side environment variables:
 
@@ -274,17 +251,17 @@ Spotify – https://www.spotify.com/
 For the graphics and stickers i have NO idea where Igot them from. Most of them were already on my destop or were downloaded from google images.
 
 
-License
+## License
 
 Do what you wanna do man
 
 just dont hurt your mom and dad and  the mother earth
 (epic salmon bhai reference)
 
+---
 GitHub | Space Station
-
 --- | ---
-
 https://github.com/Evyvaan-Space-Lover | https://spacestation-6xp.pages.dev/
+---
 
-Thanks for viewing! And don’t forget to like and subscribe ✦
+#### thats about it, dont forget to SMASH the like button and SMASH the subscribe button with the BELL ICON
