@@ -4,7 +4,7 @@
   <a href="https://spacestation-6xp.pages.dev/"><strong><i>la website</i></strong></a>
 </p>
 
-![vine](docs/Untitled_design_20261206_025053_0000.png)
+![vine](docs/Untitled design_20261206_025053_0000.png)
 
 My ‘Space Station’ personal website allows me to describe my projects, publish my writing, store my memories and play around with web technology, as well as posting random shi online.
 
